@@ -10,6 +10,7 @@
  *   node tools/build-static.js                   站点在根目录（配了自定义域名 / 用户页）
  *   node tools/build-static.js --base /wool      站点在子路径（项目页 github.io/<repo>/）
  *   node tools/build-static.js --out dist        指定输出目录
+ *   node tools/build-static.js --asset-base /_assets/<版本>  资源地址与页面地址分离（TRAE 部署用）
  *
  * ⚠️ --base 必须和「站点实际服务在哪」一致：
  *      配了自定义域名 → 站点在域名根目录 → base 传空
@@ -48,6 +49,10 @@ function argValue(flag) {
 const rawBase = argValue('--base');
 // 支持从环境变量读（Actions 里用 PKB_BASE），命令行优先
 const BASE = normalizeBase(rawBase != null ? rawBase : process.env.PKB_BASE || '');
+/* 静态资源前缀：默认随 base（GitHub Pages 的 /wool/public/...）；
+   TRAE 部署要求资源走 /_assets/<version>/，通过 --asset-base 传入。
+   不传时等于 base，因此原有部署方式（只给 --base）行为完全不变。 */
+const ASSET_BASE = normalizeBase(argValue('--asset-base') || process.env.PKB_ASSET_BASE || BASE);
 const OUT = path.resolve(ROOT, argValue('--out') || 'dist');
 
 function normalizeBase(base) {
@@ -58,6 +63,7 @@ function normalizeBase(base) {
 
 // 告诉 server.js 当前 basePath：必须在 require 之前设好
 process.env.PKB_BASE = BASE;
+process.env.PKB_ASSET_BASE = ASSET_BASE;
 
 const S = require(path.join(ROOT, 'server.js'));
 const {
@@ -118,6 +124,7 @@ console.log('  静态导出');
 console.log('  源目录：' + rel(ROOT));
 console.log('  输出：  ' + rel(OUT));
 console.log('  base：  ' + (BASE || '(根路径)'));
+console.log('  资源：  ' + ((ASSET_BASE || BASE) || '(根路径)'));
 console.log('');
 
 const lib = loadLibrary();

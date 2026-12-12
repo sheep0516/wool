@@ -35,6 +35,9 @@ function normalizeBase(base) {
   return '/' + s.replace(/^\/+|\/+$/g, '');
 }
 const BASE = normalizeBase(process.env.PKB_BASE);
+/* assetBase：静态资源（CSS/JS/图片）的地址前缀。默认跟随 base；
+   TRAE 部署要求资源走 /_assets/<version>/，由 build-static.js 通过环境变量传入。 */
+const ASSET_BASE = normalizeBase(process.env.PKB_ASSET_BASE) || BASE;
 
 const site = (() => {
   try {
@@ -832,7 +835,7 @@ function renderArticleHtml(article) {
 // 统一的模板数据入口：把 base 这类「每个页面都要」的变量补齐。
 // 返回纯数据对象，本地路由直接交给 res.render，导出脚本自己渲染。
 function viewData(name, data) {
-  return Object.assign({ base: BASE, livereload: true }, data);
+  return Object.assign({ base: BASE, assetBase: ASSET_BASE, livereload: true }, data);
 }
 
 /* =============================================================

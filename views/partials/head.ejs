@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= pageTitle %></title>
-  <link rel="icon" href="<%= base %>/public/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="<%= base %>/public/favicon-32.png">
-  <link rel="stylesheet" href="<%= base %>/public/style.css">
+  <link rel="icon" href="<%= assetBase %>/public/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="<%= assetBase %>/public/favicon-32.png">
+  <link rel="stylesheet" href="<%= assetBase %>/public/style.css">
 <% var isKbPage = (page === 'kb' || page === 'article'); %>
 <%# 内页专用：在首帧渲染之前定下「侧栏是收起还是展开」。
     整页切换文章（上一篇 / 下一篇）和刷新都会重新吐一次 HTML，侧栏默认是展开的；
@@ -72,7 +72,7 @@
 <header class="site-header">
   <div class="shell header-inner">
     <a class="brand" href="<%= base %>/">
-      <span class="brand-mark brand-mark--transparent"><img src="<%= base %>/public/logo/icon-32-t.png" srcset="<%= base %>/public/logo/icon-32-t.png 1x, <%= base %>/public/logo/icon-48-t.png 2x" alt="" width="32" height="32"></span>
+      <span class="brand-mark brand-mark--transparent"><img src="<%= assetBase %>/public/logo/icon-32-t.png" srcset="<%= assetBase %>/public/logo/icon-32-t.png 1x, <%= assetBase %>/public/logo/icon-48-t.png 2x" alt="" width="32" height="32"></span>
       <span class="brand-text"><%= site.title %></span>
     </a>
     <nav class="site-nav">

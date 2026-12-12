@@ -24,8 +24,8 @@
 
 <% } %>
 
-<script src="<%= base %>/public/code.js"></script>
+<script src="<%= assetBase %>/public/code.js"></script>
 <%# 实时刷新脚本只在本地服务下输出：静态站没有 /events 通道，留着只是多一次失败请求。
-    build-static.js 导出时把 livereload 传成 false。%><% if (typeof livereload === 'undefined' || livereload) { %><script src="<%= base %>/public/livereload.js"></script>
+    build-static.js 导出时把 livereload 传成 false。%><% if (typeof livereload === 'undefined' || livereload) { %><script src="<%= assetBase %>/public/livereload.js"></script>
 <% } %></body>
 </html>
